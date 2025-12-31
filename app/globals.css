@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Layout.tsx wale variables ko yahan map kar rahe hain */
+  --font-fancy: var(--font-fancy);
+  --font-inter: var(--font-inter);
+  
+  --color-background: #0a0a0a;
+  --color-foreground: #ededed;
+}
+@theme {
+  --font-fancy: var(--font-fancy);
+  --font-serif: var(--font-serif);
+  --font-inter: var(--font-inter);
+}
+@utility shadow-luxury {
+  box-shadow: 0 25px 50px -12px rgba(255, 182, 193, 0.3), 0 0 15px rgba(0, 0, 0, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Scrollbar hide karne ke liye utility */
+@utility scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;           /* Chrome, Safari and Opera */
   }
+}
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter); /* Default font */
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Custom Cursor aur Utility */
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@utility font-cursive {
+  font-family: var(--font-fancy);
 }
